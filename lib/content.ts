@@ -21,9 +21,9 @@ export const waitlist = {
   url: "https://chat.whatsapp.com/JSomf67mTo6AK81cUjDBwB",
 };
 
-/** Where the "Start a project" buttons go. Replace with your WhatsApp number. */
+/** Where the "Work with me" and "Start a project" buttons go: a WhatsApp chat with me. */
 export const hire = {
-  url: "https://wa.me/2340000000000", // placeholder: put your number after wa.me/
+  url: "https://wa.me/2349039418922",
 };
 
 /** About me. Told as a short story: who I was, what changed, where I am now, why it matters to you. */
