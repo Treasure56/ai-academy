@@ -62,6 +62,7 @@ export const media = {
   editPodcast: video("edit-podcast"),
   editTalkingHead: video("edit-talking-head"),
   aiPodcast: video("ai-podcast-dollar-skills"),
+  site: image("site-preview"),
   shoots: ["shoot-graduation-1", "shoot-graduation-2", "shoot-headshot", "shoot-editorial"].map(image),
 };
 
@@ -96,20 +97,20 @@ export const photoshoots = [
   { title: "Editorial portrait", label: "Glass and reflection", media: media.shoots[3] },
 ];
 
-/** What the class covers. Items with media show a preview on hover. */
-export const curriculum: { title: string; body: string; media?: Media; bonus?: boolean }[] = [
+/** What the class covers. Each lesson shows an example, or a drawn card ("art") where there is no example yet. */
+export type LessonArt = "drama" | "agents" | "paid";
+export const curriculum: { title: string; body: string; media?: Media; art?: LessonArt; bonus?: boolean }[] = [
   { title: "AI UGC and brand videos", body: "Creator-style ads that look shot on a phone, with nobody holding one.", media: media.ugc },
-  { title: "Carousels and slides", body: "Posts people swipe to the last slide, then save for later.", media: media.carousel[0] },
-  { title: "Clean graphic design", body: "Ad sets and posters with real layout, not AI clutter.", media: media.skincare },
+  { title: "Graphic design", body: "Carousels, flyers and social media posts with real layout, not AI clutter.", media: media.d3k2 },
   { title: "AI models and characters", body: "Design a person once and keep the same face in every shot.", media: media.gummies },
   { title: "Realistic AI photoshoots", body: "Fashion, product and portrait shoots. No studio, no photographer, no waiting for edits.", media: media.shoots[0] },
   { title: "Motion design and 3D", body: "Launch videos and moving type that make a product feel expensive.", media: media.motion },
-  { title: "Micro dramas and short films", body: "Short episodes that stop exactly where people need the next one." },
+  { title: "Micro dramas and short films", body: "Short episodes that stop exactly where people need the next one.", art: "drama" },
   { title: "Video editing and podcast clips", body: "Turn long, flat footage into clips people watch to the end.", media: media.editPodcast },
   { title: "Your AI twin and AI influencer", body: "Your face and voice, or a person who doesn't exist, posting without a camera.", media: media.aiPodcast },
-  { title: "AI agents for productivity", body: "Claude, ChatGPT, Muse AI and more doing your research, scripts and planning." },
-  { title: "Getting paid", body: "What to charge, where the clients are, and how to land the first one." },
-  { title: "Your professional website", body: "How to build a professional portfolio website using AI, so clients see your work before they message you.", bonus: true },
+  { title: "AI agents for productivity", body: "Claude, ChatGPT, Muse AI and more doing your research, scripts and planning.", art: "agents" },
+  { title: "Getting paid", body: "What to charge, where the clients are, and how to land the first one.", art: "paid" },
+  { title: "Your professional website", body: "How to build a professional portfolio website using AI, so clients see your work before they message you.", media: media.site, bonus: true },
 ];
 
 /** "Where are you starting from?" Each answer ends in the right next step. */

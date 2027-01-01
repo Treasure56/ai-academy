@@ -3,11 +3,11 @@ import { Nav, Logo } from "@/components/nav";
 import { Hero } from "@/components/hero";
 import { Reveal } from "@/components/reveal";
 import { Media } from "@/components/media";
-import { LearnList } from "@/components/learn-list";
+import { LessonArt } from "@/components/lesson-art";
 import { Faq } from "@/components/faq";
 import { JoinButton } from "@/components/join-button";
 import { Paths } from "@/components/paths";
-import { about, earn, edits, hire, hireSteps, photoshoots, services, work } from "@/lib/content";
+import { about, curriculum, earn, edits, hire, hireSteps, photoshoots, services, work } from "@/lib/content";
 
 const wrap = "mx-auto w-full max-w-6xl px-5 sm:px-8";
 const h2 = "text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.02] font-semibold tracking-[-0.045em]";
@@ -152,21 +152,42 @@ function Earn() {
   );
 }
 
+/** The class: every lesson as a card with an example, the same way the work is shown. */
 function Learn() {
   return (
     <section id="learn" className={`${wrap} scroll-mt-24 pt-32 sm:pt-44`}>
-      <div className="grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-16">
-        <Reveal className="lg:sticky lg:top-28 lg:self-start">
-          <h2 className={h2}>Here&apos;s what I&apos;ll teach you</h2>
-          <p className="mt-5 max-w-xs leading-relaxed text-ink/50">
-            Apps change every month, so I won&apos;t just show you buttons. I&apos;ll teach you to think
-            like a director, so you can use whatever comes next.
-          </p>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <LearnList />
-        </Reveal>
-      </div>
+      <Reveal>
+        <h2 className={`${h2} max-w-2xl`}>Here&apos;s what I&apos;ll teach you</h2>
+        <p className="mt-5 max-w-md leading-relaxed text-ink/50">
+          Apps change every month, so I won&apos;t just show you buttons. I&apos;ll teach you to think like a
+          director, so you can use whatever comes next. Tap a lesson to see an example.
+        </p>
+      </Reveal>
+      <ol className="mt-12 grid grid-cols-2 gap-x-3 gap-y-10 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4">
+        {curriculum.map((c, i) => (
+          <li key={c.title}>
+            <Reveal delay={0.05 * (i % 4)}>
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-ink/5 transition-transform duration-500 ease-out-soft hover:scale-[0.98] sm:rounded-3xl">
+                {c.media ? (
+                  <Media media={c.media} alt={c.title} sizes="(min-width: 1024px) 270px, (min-width: 640px) 31vw, 46vw" small expand={c.title} />
+                ) : (
+                  c.art && <LessonArt art={c.art} />
+                )}
+              </div>
+              <h3 className="mt-4 flex gap-2 font-medium text-ink">
+                <span className="text-brand tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <span>
+                  {c.title}
+                  {c.bonus && (
+                    <span className="ml-2 rounded-md bg-brand px-1.5 py-0.5 align-[2px] text-[11px] font-semibold text-on-brand">Bonus</span>
+                  )}
+                </span>
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-ink/45">{c.body}</p>
+            </Reveal>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
