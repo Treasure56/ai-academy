@@ -1,36 +1,19 @@
 "use client";
 
 import { motion } from "motion/react";
-import { site, waitlist } from "@/lib/content";
+import { waitlist } from "@/lib/content";
+import { Logo } from "./logo";
+
+export { Logo };
 import { ease } from "./reveal";
 import { ThemeToggle } from "./theme-toggle";
 
 const links = [
   { href: "#work", label: "Work" },
   { href: "#learn", label: "The class" },
-  { href: "#hire", label: "Hire me" },
+  { href: "#hire", label: "Work with me" },
   { href: "#about", label: "About" },
 ];
-
-export function Logo() {
-  return (
-    <a
-      href="#top"
-      className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight whitespace-nowrap text-ink"
-    >
-      <span className="grid size-8 place-items-center rounded-full bg-brand">
-        <svg
-          viewBox="0 0 24 24"
-          className="ml-0.5 size-3.5 fill-white"
-          aria-hidden
-        >
-          <path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z" />
-        </svg>
-      </span>
-      {site.name}
-    </a>
-  );
-}
 
 export function Nav() {
   return (

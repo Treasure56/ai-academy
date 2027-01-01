@@ -12,10 +12,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: `${site.name} | Join the waitlist`,
+  title: `${site.name} | AI content studio and class`,
   description: site.description,
   openGraph: {
-    title: `${site.name} | Join the waitlist`,
+    title: `${site.name} | AI content studio and class`,
     description: site.description,
   },
 };

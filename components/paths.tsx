@@ -39,7 +39,7 @@ export function Paths() {
         ))}
       </div>
 
-      <div id="path-panel" role="tabpanel" className="mt-10 min-h-[15rem] sm:min-h-[13rem]">
+      <div id="path-panel" role="tabpanel" className="mt-8 min-h-[14rem] sm:min-h-[11.5rem]">
         <AnimatePresence mode="wait">
           <motion.div
             key={active}

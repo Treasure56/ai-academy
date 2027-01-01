@@ -11,15 +11,14 @@ export type Media =
   | { type: "video"; src: string; small: string; hd: string; poster: string };
 
 export const site = {
-  // Placeholder name: change this to your brand.
-  name: "AI Creator Lab",
+  name: "TC Studio",
   description:
-    "AI content that stops the scroll. Join the waitlist for my AI content class, or hire me to make ads, carousels, designs and films for your brand.",
+    "AI content that stops the scroll. Join the waitlist for my AI content class, or work with me on ads, carousels, designs and films for your brand.",
 };
 
-/** The waitlist is the WhatsApp group. Paste your group invite link here. */
+/** The waitlist is the WhatsApp community. */
 export const waitlist = {
-  url: "https://chat.whatsapp.com/your-invite-code", // placeholder
+  url: "https://chat.whatsapp.com/JSomf67mTo6AK81cUjDBwB",
 };
 
 /** Where the "Start a project" buttons go. Replace with your WhatsApp number. */
@@ -182,7 +181,7 @@ export const faqs = [
     a: "Yes. It's a WhatsApp group. Join today, decide later, and leave any time with one tap.",
   },
   {
-    q: "Can I hire you instead of learning?",
+    q: "Can I work with you instead of learning?",
     a: "Of course. Tap “Start a project”, tell me about your brand and what you need, and I'll take it from there.",
   },
 ];

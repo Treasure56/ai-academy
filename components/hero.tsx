@@ -12,7 +12,7 @@ type Token = string | { pill: MediaItem; alt: string };
 
 // The headline, with little pills of your work set between the words.
 const lines: Token[][] = [
-  ["AI", "content", { pill: media.ugc, alt: "Food vendor app ad" }, "that"],
+  ["AI", "content", { pill: media.aiPodcast, alt: "AI podcast host" }, "that"],
   ["stops", "the", "scroll.", { pill: media.fashion, alt: "Blue suit, city walk" }],
 ];
 const indexed = lines.map((line, li) =>
@@ -42,7 +42,7 @@ function Pill({ i, m, alt }: { i: number; m: MediaItem; alt: string }) {
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ type: "spring", stiffness: 180, damping: 18, delay: at(i) }}
-      className="relative mr-[0.22em] inline-block h-[0.8em] w-[1.6em] overflow-hidden rounded-full bg-ink align-[-0.06em] transition-transform duration-500 ease-out-soft hover:scale-105 [&_button>span]:hidden"
+      className="relative mr-[0.22em] inline-block h-[0.8em] w-[1.6em] overflow-hidden rounded-full bg-ink align-[-0.06em] transition-transform duration-500 ease-out-soft hover:scale-105 [&_button>span]:hidden [&_video]:object-[50%_28%]"
     >
       <Media media={m} alt={alt} sizes="200px" small expand={alt} />
     </motion.span>
@@ -52,17 +52,8 @@ function Pill({ i, m, alt }: { i: number; m: MediaItem; alt: string }) {
 export function Hero() {
   return (
     <section id="top" className="mx-auto w-full max-w-6xl px-5 pt-36 pb-20 sm:px-8 sm:pt-44">
-      <motion.span
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease, delay: 0.1 }}
-        className="flex items-center gap-2.5 text-sm text-ink/55"
-      >
-        <span className="size-1.5 rounded-full bg-brand" />
-        Class opening soon
-      </motion.span>
 
-      <h1 className="mt-8 text-[clamp(2.6rem,7.4vw,6.4rem)] leading-[1] font-semibold tracking-[-0.055em] text-ink">
+      <h1 className="text-[clamp(2.5rem,6.6vw,5.4rem)] leading-[1] font-semibold tracking-[-0.055em] text-ink">
         {indexed.map((line, li) => (
           <span key={li} className="block">
             {line.map(({ t, i }) =>
@@ -80,9 +71,10 @@ export function Hero() {
           <Word i={after}>Learn</Word>
           <Word i={after + 1}>it,</Word>
           <Word i={after + 2}>or</Word>
-          <span className="relative inline-block text-brand">
-            <Word i={after + 3}>hire</Word>
-            <Word i={after + 4} last>
+          <span className="relative inline-block whitespace-nowrap text-brand">
+            <Word i={after + 3}>work</Word>
+            <Word i={after + 4}>with</Word>
+            <Word i={after + 5} last>
               me.
             </Word>
             {/* Hand-drawn underline */}
@@ -102,7 +94,7 @@ export function Hero() {
         </span>
       </h1>
 
-      <div className="mt-14 grid items-center gap-14 lg:grid-cols-[1fr_auto] lg:gap-20">
+      <div className="mt-12 grid items-center gap-14 lg:grid-cols-[1fr_auto] lg:gap-20">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}

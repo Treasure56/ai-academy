@@ -61,11 +61,9 @@ function Work() {
 function Edits() {
   return (
     <section id="editing" className="scroll-mt-24 pt-32 sm:pt-44">
-      <Reveal className={`${wrap} flex flex-wrap items-end justify-between gap-x-10 gap-y-5`}>
-        <h2 className={`${h2} max-w-xl`}>
-          Same footage. <span className="text-ink/30">Different result.</span>
-        </h2>
-        <p className="max-w-xs leading-relaxed text-ink/50">
+      <Reveal className={wrap}>
+        <h2 className={`${h2} max-w-2xl`}>Same footage, different result</h2>
+        <p className="mt-5 max-w-md leading-relaxed text-ink/50">
           Two clips I was handed, raw next to my edit. The third was never filmed at all. Turn the sound on.
         </p>
       </Reveal>
@@ -89,11 +87,9 @@ function Edits() {
 function Photoshoots() {
   return (
     <section id="photoshoots" className={`${wrap} scroll-mt-24 pt-32 sm:pt-44`}>
-      <Reveal className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-        <h2 className={`${h2} max-w-xl`}>
-          Studio photoshoots. <span className="text-ink/30">No studio.</span>
-        </h2>
-        <p className="max-w-xs leading-relaxed text-ink/50">
+      <Reveal>
+        <h2 className={`${h2} max-w-2xl`}>Studio photoshoots, without the studio</h2>
+        <p className="mt-5 max-w-md leading-relaxed text-ink/50">
           No photographer, no booking, no waiting two weeks for edits. Tap one to look closer.
         </p>
       </Reveal>
@@ -135,18 +131,18 @@ function Earn() {
       <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <h2 className={h2}>
-            &ldquo;Okay, but where does the money come from?&rdquo;
+            Where does the money come from?
           </h2>
           <p className="mt-5 max-w-xs leading-relaxed text-ink/50">
             Start with the one that fits you. You can add the rest later.
           </p>
         </Reveal>
         <Reveal delay={0.1}>
-          <ul className="grid gap-x-10 sm:grid-cols-2">
+          <ul className="border-b border-ink/10">
             {earn.map((e) => (
-              <li key={e.title} className="border-t border-ink/10 py-6">
-                <h3 className="text-xl font-semibold tracking-[-0.02em]">{e.title}</h3>
-                <p className="mt-2 leading-relaxed text-ink/55">{e.body}</p>
+              <li key={e.title} className="grid gap-x-8 gap-y-1.5 border-t border-ink/10 py-6 sm:grid-cols-[13rem_1fr]">
+                <h3 className="text-lg font-semibold tracking-[-0.02em]">{e.title}</h3>
+                <p className="leading-relaxed text-ink/55">{e.body}</p>
               </li>
             ))}
           </ul>
@@ -181,7 +177,7 @@ function Hire() {
       <Reveal className="mx-auto max-w-[78rem] rounded-[2rem] bg-brand px-6 py-14 text-on-brand sm:px-14 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
           <div>
-            <h2 className={`${h2} max-w-md`}>Need content for your brand? Hire me.</h2>
+            <h2 className={`${h2} max-w-md`}>Need content for your brand? Work with me.</h2>
             <p className="mt-5 max-w-sm leading-relaxed text-white/80">
               You don&apos;t need a film crew to look like a big brand. Tell me what you&apos;re selling,
               and I&apos;ll handle the idea, the models, the scenes and the edit.
@@ -269,9 +265,8 @@ function FinalCta() {
         <h2 className="mx-auto max-w-4xl text-[clamp(2.8rem,8vw,6.5rem)] leading-[0.95] font-semibold tracking-[-0.06em]">
           You made it <span className="text-brand">to the end.</span>
         </h2>
-        <p className="mx-auto mt-6 max-w-sm leading-relaxed text-ink/50">
-          Most people don&apos;t. Joining is free and takes one tap, and if it&apos;s not for you, leaving
-          takes one tap too.
+        <p className="mx-auto mt-6 max-w-sm leading-relaxed text-balance text-ink/50">
+          Most people don&apos;t. Joining is free, and leaving takes one tap.
         </p>
         <div className="mt-10">
           <JoinButton center />
@@ -285,7 +280,7 @@ function Footer() {
   return (
     <footer className={`${wrap} flex flex-col items-center justify-between gap-5 border-t border-ink/10 py-10 text-sm text-ink/50 sm:flex-row`}>
       <Logo />
-      <p>© 2026</p>
+      <p>© 2027 TC Studio</p>
     </footer>
   );
 }
