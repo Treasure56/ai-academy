@@ -26,13 +26,17 @@ export const hire = {
   url: "https://wa.me/2340000000000", // placeholder: put your number after wa.me/
 };
 
-/** About me. Add your photo to /public/media and set `photo`, e.g. "/media/me.jpg". */
+/** About me. Told as a short story: who I was, what changed, where I am now, why it matters to you. */
 export const about = {
-  name: "Your name",
-  photo: "",
+  name: "Treasure Onyenze",
+  firstName: "Treasure",
+  role: "Software engineer and AI creator",
+  photo: "/media/treasure.webp",
   bio: [
-    "I'm a content creator and designer. I make adverts, carousels, product designs and short films with AI for brands.",
-    "Now I'm putting everything I know into one class, so you can make work like this too.",
+    "I've been a software engineer for four years. I build websites and apps, which means my job is taking something complicated and making it simple to use.",
+    "When generative AI arrived, I didn't watch from the side. I started exploring it: prompts, AI models, photos, video, design, one tool after another, until the results stopped looking like AI and started looking like real work.",
+    "Everything on this page came out of that. Today I make ads, carousels, photoshoots and films with AI for brands.",
+    "Now I'm turning it into a class, taught the way an engineer would teach it: clear steps, no fluff, no guessing. And because I build websites for a living, I'll also teach you how to build a professional portfolio website using AI.",
   ],
 };
 
@@ -105,7 +109,7 @@ export const curriculum: { title: string; body: string; media?: Media; bonus?: b
   { title: "Your AI twin and AI influencer", body: "Your face and voice, or a person who doesn't exist, posting without a camera.", media: media.aiPodcast },
   { title: "AI agents for productivity", body: "Claude, ChatGPT, Muse AI and more doing your research, scripts and planning." },
   { title: "Getting paid", body: "What to charge, where the clients are, and how to land the first one." },
-  { title: "Your portfolio website", body: "A site like this one, so clients see your work before they message you.", bonus: true },
+  { title: "Your professional website", body: "How to build a professional portfolio website using AI, so clients see your work before they message you.", bonus: true },
 ];
 
 /** "Where are you starting from?" Each answer ends in the right next step. */

@@ -219,18 +219,22 @@ function About() {
         <Reveal>
           <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[2rem] bg-ink/[0.04]">
             {about.photo ? (
-              <Image src={about.photo} alt={about.name} fill sizes="(min-width: 768px) 384px, 90vw" className="object-cover" />
+              <Image src={about.photo} alt={`${about.name}, ${about.role.toLowerCase()}`} fill sizes="(min-width: 768px) 384px, 90vw" className="object-cover object-[50%_30%]" />
             ) : (
               <p className="absolute inset-0 grid place-items-center text-sm text-ink/35">Your photo goes here</p>
             )}
           </div>
+          <p className="mx-auto mt-4 flex max-w-sm flex-wrap items-center justify-between gap-x-4 gap-y-0.5 text-sm">
+            <span className="font-medium whitespace-nowrap text-ink">{about.name}</span>
+            <span className="whitespace-nowrap text-ink/45">{about.role}</span>
+          </p>
         </Reveal>
         <Reveal delay={0.1}>
           <h2 className={h2}>
-            Hi, I&apos;m <span className="text-brand">{about.name}.</span>
+            Hi, I&apos;m <span className="text-brand">{about.firstName}.</span>
           </h2>
-          {about.bio.map((p) => (
-            <p key={p} className="mt-5 max-w-md leading-relaxed text-ink/60">
+          {about.bio.map((p, i) => (
+            <p key={p} className={`mt-5 max-w-md leading-relaxed ${i === 0 ? "text-lg text-ink/85" : "text-ink/60"}`}>
               {p}
             </p>
           ))}
